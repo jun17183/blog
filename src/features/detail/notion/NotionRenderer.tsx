@@ -44,6 +44,7 @@ function renderBlock(block: BlockWithChildren) {
     case "heading_1":
     case "heading_2":
     case "heading_3":
+    case "heading_4":
       return <Heading key={block.id} block={block} />;
     case "code":
       return <CodeBlock key={block.id} block={block} />;

@@ -1,6 +1,9 @@
 import { cache } from "react";
 import { Client } from "@notionhq/client";
-import type { PageObjectResponse } from "@notionhq/client/build/src/api-endpoints";
+import type {
+  Heading3BlockObjectResponse,
+  PageObjectResponse,
+} from "@notionhq/client/build/src/api-endpoints";
 import type { PostMeta } from "@/features/posts/types/post";
 import { sortByDateDesc } from "@/features/posts/utils/sort";
 
@@ -114,10 +117,21 @@ export const getPostBySlug = cache(async (slug: string): Promise<PostMeta | null
   return pageToPostMeta(page);
 });
 
-type NotionBlock = Extract<
+type SdkBlock = Extract<
   Awaited<ReturnType<typeof notion.blocks.children.list>>["results"][number],
   { type: string }
 >;
+
+/**
+ * Notion "####" 헤딩. API는 내려주지만 SDK 타입(5.17)에는 아직 없다.
+ * 모양은 heading_3과 같다(rich_text, color, is_toggleable).
+ */
+export type Heading4BlockObjectResponse = Omit<Heading3BlockObjectResponse, "type" | "heading_3"> & {
+  type: "heading_4";
+  heading_4: Heading3BlockObjectResponse["heading_3"];
+};
+
+type NotionBlock = SdkBlock | Heading4BlockObjectResponse;
 
 export type BlockWithChildren = NotionBlock & {
   children?: BlockWithChildren[];

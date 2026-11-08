@@ -86,6 +86,11 @@ describe("NotionRenderer", () => {
     expect(html).toContain("init system\n처음 실행되는 프로그램");
   });
 
+  it("Notion '####' 헤딩(heading_4)을 <h5>로 렌더한다", () => {
+    const html = render([block("heading_4", "3. 컴플라이언스(Compliance)")]);
+    expect(html).toMatch(/<h5[^>]*id="h-block\d+"[^>]*>.*3\. 컴플라이언스\(Compliance\)/);
+  });
+
   it("알 수 없는 블록 타입은 조용히 건너뛴다", () => {
     expect(render([block("synced_block", "")])).toBe("");
   });

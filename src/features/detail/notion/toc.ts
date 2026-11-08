@@ -5,6 +5,7 @@ const HEADING_LEVEL = {
   heading_1: 1,
   heading_2: 2,
   heading_3: 3,
+  heading_4: 4,
 } as const;
 
 /**
@@ -19,13 +20,21 @@ export function headingAnchorId(blockId: string): string {
 export function extractToc(blocks: BlockWithChildren[]): TocItem[] {
   const items: TocItem[] = [];
   for (const block of blocks) {
-    if (block.type !== "heading_1" && block.type !== "heading_2" && block.type !== "heading_3") continue;
+    if (
+      block.type !== "heading_1" &&
+      block.type !== "heading_2" &&
+      block.type !== "heading_3" &&
+      block.type !== "heading_4"
+    )
+      continue;
     const richText =
       block.type === "heading_1"
         ? block.heading_1.rich_text
         : block.type === "heading_2"
           ? block.heading_2.rich_text
-          : block.heading_3.rich_text;
+          : block.type === "heading_3"
+            ? block.heading_3.rich_text
+            : block.heading_4.rich_text;
     const text = richText.map((t) => t.plain_text).join("").trim();
     if (!text) continue;
     items.push({ id: headingAnchorId(block.id), text, level: HEADING_LEVEL[block.type] });

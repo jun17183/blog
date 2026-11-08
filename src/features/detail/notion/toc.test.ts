@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { extractToc, headingAnchorId, pickActiveHeading } from "./toc";
 import type { BlockWithChildren } from "@/lib/notion";
 
-function heading(type: "heading_1" | "heading_2" | "heading_3", id: string, text: string): BlockWithChildren {
+function heading(type: "heading_1" | "heading_2" | "heading_3" | "heading_4", id: string, text: string): BlockWithChildren {
   return {
     object: "block",
     id,
@@ -28,10 +28,12 @@ describe("extractToc", () => {
       { object: "block", id: "p-1", type: "paragraph", has_children: false, paragraph: { rich_text: [] } } as unknown as BlockWithChildren,
       heading("heading_2", "a-2", "컨테이너"),
       heading("heading_3", "a-3", ""),
+      heading("heading_4", "a-4", "1. 자산(Asset)"),
     ]);
     expect(toc).toEqual([
       { id: headingAnchorId("a-1"), text: "서버", level: 1 },
       { id: headingAnchorId("a-2"), text: "컨테이너", level: 2 },
+      { id: headingAnchorId("a-4"), text: "1. 자산(Asset)", level: 4 },
     ]);
   });
 });

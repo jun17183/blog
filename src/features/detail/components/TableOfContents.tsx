@@ -6,7 +6,7 @@ import { pickActiveHeading } from "@/features/detail/notion/toc";
 export interface TocItem {
   id: string;
   text: string;
-  level: 1 | 2 | 3;
+  level: 1 | 2 | 3 | 4;
 }
 
 interface TableOfContentsProps {
@@ -17,6 +17,7 @@ const LEVEL_INDENT: Record<TocItem["level"], string> = {
   1: "pl-0",
   2: "pl-3",
   3: "pl-6",
+  4: "pl-9",
 };
 
 // 헤딩의 scroll-mt-8(32px)보다 넉넉하게 잡아 목차 클릭으로 멈춘 헤딩이 확실히 활성이 되게 한다.
