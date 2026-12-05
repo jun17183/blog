@@ -72,6 +72,23 @@ describe("GiscusComments", () => {
     expect(html).not.toContain("github.com");
   });
 
+  it("uses valid discussion settings when deployment variables have trailing newlines", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GISCUS_REPO", "jun17183/blog\n");
+    vi.stubEnv("NEXT_PUBLIC_GISCUS_REPO_ID", "R_blog\n");
+    vi.stubEnv("NEXT_PUBLIC_GISCUS_CATEGORY_ID", "DIC_general\n");
+
+    const html = await renderComments("2026");
+
+    expect(renderWidget).toHaveBeenCalledWith(expect.objectContaining({
+      repo: "jun17183/blog",
+      repoId: "R_blog",
+      categoryId: "DIC_general",
+      mapping: "number",
+      term: "2",
+    }));
+    expect(html).toContain('href="https://github.com/jun17183/blog/discussions/3"');
+  });
+
   it("does not load the widget without a category ID", async () => {
     vi.stubEnv("NEXT_PUBLIC_GISCUS_CATEGORY_ID", "");
 

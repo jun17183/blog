@@ -8,9 +8,9 @@ interface GiscusCommentsProps {
   term: string;
 }
 
-const GISCUS_REPO = process.env.NEXT_PUBLIC_GISCUS_REPO;
-const GISCUS_REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
-const GISCUS_CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
+const GISCUS_REPO = process.env.NEXT_PUBLIC_GISCUS_REPO?.trim();
+const GISCUS_REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID?.trim();
+const GISCUS_CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID?.trim();
 
 interface DiscussionThreads {
   number: string;
